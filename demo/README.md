@@ -114,7 +114,7 @@ results. Everyone answers questions on their part.
   instead."* (Optional: switch to another tab and back to show the analysis is kept.)
 
 **Step 7. Verify (1 minute)**
-- Click **Verify**, then **Try an example** (death by negligence, s.304A), then **Check**.
+- Click **Verify**, then one of the examples (**Every element met**, **A fact missing**, **A fact against it**), then **Weigh against s.N**.
 - Say: *"The AI only extracts facts, each with a word-for-word quote. Prolog rules decide each element:
   satisfied, violated or missing, and which fact would change the result. The zero-knowledge proof shows
   the result follows from the published rules without revealing the facts."*

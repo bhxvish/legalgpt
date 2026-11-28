@@ -63,15 +63,32 @@ function StatusGlyph({ status, className = 'size-3.5' }) {
   )
 }
 
-// Illustrative facts written for the demo (not a real case).
-const EXAMPLE = {
-  section: '304A',
-  text:
-    'On 3 March 2021 the accused was driving a bus on the Jaipur–Ajmer highway at high speed while talking on his ' +
-    'mobile phone. He failed to notice a pedestrian crossing at a marked crossing and struck him; the pedestrian died ' +
-    'in hospital the same night. Witnesses said the accused did not know the pedestrian, and the accused immediately ' +
-    'stopped and took him to hospital.',
-}
+// Illustrative facts written for the demo (not real cases), one for each kind of finding.
+const BUS =
+  'On 3 March 2021 the accused was driving a bus on the Jaipur–Ajmer highway at high speed while talking on his ' +
+  'mobile phone. He failed to notice a pedestrian crossing at a marked crossing and struck him; the pedestrian died ' +
+  'in hospital the same night. Witnesses said the accused did not know the pedestrian, and the accused immediately ' +
+  'stopped and took him to hospital.'
+const EXAMPLES = [
+  {
+    id: 'met',
+    label: 'Every element met',
+    section: '304A',
+    text:
+      BUS +
+      ' He told the police he was sure he could stop in time and never expected that anyone could be hurt, let alone killed.',
+  },
+  { id: 'missing', label: 'A fact missing', section: '304A', text: BUS },
+  {
+    id: 'against',
+    label: 'A fact against it',
+    section: '379',
+    text:
+      'On 5 June 2023 Ravi asked his neighbour Suresh if he could borrow his bicycle for the week, and Suresh agreed and ' +
+      'handed him the keys to the lock. Ravi rode the bicycle to his own house and kept it there, planning to return it ' +
+      'on Sunday as they had agreed.',
+  },
+]
 
 const MIN_CHARS = 40
 
@@ -331,18 +348,26 @@ export default function VerifyPanel({ active = true }) {
             </div>
 
             <div className="flex animate-sheet flex-col bg-white p-5" style={stagger(3, 80)}>
-              <div className="flex items-baseline justify-between gap-3">
+              <div className="flex flex-col gap-1">
                 <label className="text-[15px] font-medium text-slate-600" htmlFor="verify-text">The facts show</label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setText(EXAMPLE.text)
-                    setSection(EXAMPLE.section)
-                  }}
-                  className="press text-[15px] font-medium text-indigo-600 underline underline-offset-2"
-                >
-                  Try an example
-                </button>
+                <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[14px]">
+                  <span className="text-slate-600">Try an example:</span>
+                  {EXAMPLES.map((ex) => (
+                    <button
+                      key={ex.id}
+                      type="button"
+                      onClick={() => {
+                        setText(ex.text)
+                        setSection(ex.section)
+                      }}
+                      className="press font-medium text-indigo-600 underline underline-offset-2"
+                      data-testid={`verify-example-${ex.id}`}
+                      title={`s.${ex.section}`}
+                    >
+                      {ex.label}
+                    </button>
+                  ))}
+                </span>
               </div>
               <textarea
                 id="verify-text"

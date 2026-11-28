@@ -1,6 +1,12 @@
 LegalGPT demo: Verify tab
 
-MAIN: click "Try an example" (s.304A, causing death by negligence), then "Check".
+MAIN: three built-in examples, one for each finding. Click one, then "Weigh against s.N".
+  - "Every element met" (s.304A, bus accident; he never expected anyone could be killed): CONSISTENT, all 4 elements satisfied.
+  - "A fact missing" (s.304A, the same accident without that sentence): INSUFFICIENT. Nothing says whether he
+    knew death was likely, so the rule engine does not guess, and "What would change this" names that fact.
+  - "A fact against it" (s.379, a bicycle lent with the owner's agreement): INCONSISTENT. Consent was given and
+    he meant to return it.
+  Tested on Gemini 3.5 flash-lite on 25 Nov 2026.
 
 ------------------------------------------------------------
 OPTIONAL A: theft, all elements shown (choose section 379 Theft)
