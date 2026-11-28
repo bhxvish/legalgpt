@@ -16,10 +16,14 @@ analysis: never a verdict.
 
 ![The Overview page, with the headline The law, checked. and a pair of scales](docs/images/overview.jpg)
 
+**Capstone Project Phase 3 (UE23CS441A), PES University, Team 107:** Chinmayi Shravani, Raghav Sharma,
+Rithvik Hemanth and S Bhavish, under the guidance of Prof. Udayabhaskara N.
+
 ---
 
 ## Contents
 
+- [Demo video](#demo-video)
 - [What it does](#what-it-does)
 - [Screenshots](#screenshots)
 - [How it works](#how-it-works)
@@ -30,7 +34,19 @@ analysis: never a verdict.
 - [Run without Docker](#run-without-docker)
 - [Project layout](#project-layout)
 - [Limitations](#limitations)
+- [Recent changes](#recent-changes)
 - [Documentation](#documentation)
+
+## Demo video
+
+[![Two-minute demo of LegalGPT: a cited answer, a Hindi question under the BNS, a refused civil question, the bias check, case analysis, the Prolog fact check, the labelling shelf and the Explain tab](docs/images/demo-video.jpg)](docs/demo/LegalGPT_Demo.mp4)
+
+A two-minute walkthrough recorded from the running app ([LegalGPT_Demo.mp4](docs/demo/LegalGPT_Demo.mp4),
+720p). It follows one question through every tab: a cited answer with BNS numbers and a signed
+trace, the same kind of question in Hindi answered under the BNS, a civil question declined, the
+automatic bias check and reasoning on a dowry question, a case file analysed without a verdict, the
+Prolog fact check, the labelling shelf and the Explain tab. Waiting for the model is sped up in the
+video; every answer shown is real.
 
 ## What it does
 
@@ -199,8 +215,8 @@ Try asking:
 | **Label** | Upload judgments (.txt or .pdf); InLegalBERT suggests a role for every sentence. Check the uncertain sentences and a few spot checks (Enter accepts, 1–5 changes, then *Sign off*). Blind samples, judgments sent back from review and second labellings open with the suggestions hidden. |
 | **Chat** | *Legal* mode answers only from the law with citations; *General* mode is an ordinary chatbot answer. **Law:** Auto / IPC / BNS. Pick the model under the box. History is kept in your browser. |
 | **Case analysis** | Upload or paste a case file. Facts with quotes, offences (with BNS numbers), element checks, similar judgments and a cited analysis; *Keep the file on this computer* runs everything on the local model. Afterwards, *Ask about this analysis* takes follow-up questions (never a verdict); the analysis stays when you switch tabs. |
-| **Verify** | Check stated facts against one of 7 IPC sections encoded as Prolog rules (279, 304A, 304B, 323, 337, 338, 379). |
-| **Explainability** | What each explanation is (reasoning, key words, sources, bias check, inside the local model) and the measured results behind them. |
+| **Verify** | Check stated facts against one of 7 IPC sections encoded as Prolog rules (279, 304A, 304B, 323, 337, 338, 379). Three built-in examples show each finding: *Every element met* (consistent), *A fact missing* (insufficient: the rules never fill a gap, and the panel names the fact that would decide it) and *A fact against it* (inconsistent). |
+| **Explain** | "Cross-examine the answer": what each explanation is (reasoning, key words, sources, bias check, inside the local model) and the measured results behind them. |
 
 ## Reproduce the results
 
@@ -286,6 +302,25 @@ docs/                             guide, annotation guideline, paper analysis, r
   Hindi answers keep their citation and case-name checks.
 - **Free tiers:** daily quotas run out; the app says so, and the local model keeps working.
 - **No login or rate limiting:** run it locally or behind your own access control.
+
+## Recent changes
+
+- **November 2026:**
+  - A two-minute demo video recorded from the running app ([above](#demo-video)).
+  - Verify now has three examples, one for each finding.
+  - The interface was redesigned around legal objects: a case file, the scales of justice and a cause list of judgments.
+  - The Explain tab now lists each explanation with its measured result.
+  - The bias evaluation is stricter: every version is run twice, and every stage is reported.
+  - The automatic bias check now runs only on the sections an answer actually cites.
+- **October 2026:**
+  - Judgment citations (349 Supreme Court judgments, 28,055 passages).
+  - The BNS, with a Law switch.
+  - Hindi questions.
+  - The Case analysis tab with its output guard.
+  - The sentence-role ensemble (macro-F1 0.807).
+  - Local 3B and 7B LoRA models through llama.cpp.
+  - Zero-knowledge proofs and signed answers.
+  - The full benchmark with paired McNemar tests.
 
 ## Documentation
 
