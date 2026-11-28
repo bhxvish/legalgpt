@@ -39,10 +39,10 @@ Rithvik Hemanth and S Bhavish, under the guidance of Prof. Udayabhaskara N.
 
 ## Demo video
 
-[![Two-minute demo of LegalGPT: a cited answer, a Hindi question under the BNS, a refused civil question, the bias check, case analysis, the Prolog fact check, the labelling shelf and the Explain tab](docs/images/demo-video.jpg)](docs/demo/LegalGPT_Demo.mp4)
+https://github.com/user-attachments/assets/4867e9d5-061a-4cac-9864-03f75e0aad5d
 
-A two-minute walkthrough recorded from the running app ([LegalGPT_Demo.mp4](docs/demo/LegalGPT_Demo.mp4),
-720p). It follows one question through every tab: a cited answer with BNS numbers and a signed
+A two-minute walkthrough recorded from the running app (also in the repository as
+[docs/demo/LegalGPT_Demo.mp4](docs/demo/LegalGPT_Demo.mp4), 720p). It follows one question through every tab: a cited answer with BNS numbers and a signed
 trace, the same kind of question in Hindi answered under the BNS, a civil question declined, the
 automatic bias check and reasoning on a dowry question, a case file analysed without a verdict, the
 Prolog fact check, the labelling shelf and the Explain tab. Waiting for the model is sped up in the
